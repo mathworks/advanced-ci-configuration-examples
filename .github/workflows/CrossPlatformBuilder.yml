@@ -8,7 +8,7 @@ on:
 
   workflow_dispatch:
  
-# Utilizes repository-stored secrets for MATLAB's batch-token licensing
+# Utilizes repository-stored secrets for MATLAB's batch-token licensing 
 env:
   MLM_LICENSE_TOKEN: ${{ secrets.MLM_LICENSE_TOKEN }}
  
@@ -20,7 +20,6 @@ jobs:
     strategy:
       matrix:
         os: [ubuntu-latest, windows-latest, macos-latest]
-        release: [R2025a, latest]
  
     # The type of runner that the job will run on
     runs-on: ${{ matrix.os }}
@@ -32,7 +31,7 @@ jobs:
       - name: Setup MATLAB
         uses: matlab-actions/setup-matlab@v3
         with:
-          release: ${{ matrix.release }}
+          release: R2026b
           products: >
             MATLAB_Compiler_SDK
             MATLAB_Test
