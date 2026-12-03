@@ -14,7 +14,12 @@ plan("mex") = MexTask("src/arrayProduct.c", "toolbox");
 plan("test") = TestTask("tests/arrayProductTest.m", TestResults="test-results/results.xml", Dependencies = "mex");
 
 % Add a task to run equivalence tests
-plan("equivalenceTest") = TestTask("tests/KgToPoundsEquivalenceTest.m", Dependencies = ["mex" "buildPythonPackage"]);
+plan("equivalenceTest") = TestTask("tests/KgToPoundsEquivalenceTest.m", Dependencies = "buildPythonPackage");
+
+% Add a task to build the Python package (MEX file must be built first so it is included)
+plan("buildPythonPackage").Dependencies = "mex";
+plan("buildPythonPackage").Inputs = ["src/KgToPounds.m" plan("mex").MexFile];
+plan("buildPythonPackage").Outputs = ["KgToPoundsPythonBuild" "pythonBuild.mat"];
 
 % Add a task to package the toolbox   
 plan("packageToolbox").Dependencies = "test";
@@ -28,7 +33,8 @@ end
 
 function packageToolboxTask(~)
 % Create an mltbx toolbox package
-identifier = "arrayProduct";
+% Use a fixed UUID so that each release is recognized as an update to the same toolbox
+identifier = "f648beae-a945-4ce8-8cb1-b8e79fb551e6";
 toolboxFolder = "toolbox";
 opts = matlab.addons.toolbox.ToolboxOptions(toolboxFolder,identifier);
 
