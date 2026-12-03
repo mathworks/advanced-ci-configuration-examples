@@ -3,21 +3,21 @@ jobs:
     # Matrix strategy to run builds across different OS and MATLAB release combinations
     strategy:
       matrix:
-        linux-R2025a:
+        linux-R2026a:
           imageName: ubuntu-latest
-          release: R2025a
+          release: R2026a
         linux-with-latest:
           imageName: ubuntu-latest
           release: latest
-        mac-R2025a:
+        mac-R2026a:
           imageName: macOS-latest
-          release: R2025a
+          release: R2026a
         mac-with-latest:
           imageName: macOS-latest
           release: latest
-        windows-R2025a:
+        windows-R2026a:
           imageName: windows-latest
-          release: R2025a 
+          release: R2026a 
         windows-with-latest:
           imageName: windows-latest
           release: latest
